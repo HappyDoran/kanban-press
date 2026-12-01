@@ -1,7 +1,7 @@
 ---
 title: GitHub Pages 블로그 제품·UX·UI 디자인 기획
 kind: design
-last_verified: 2026-11-10
+last_verified: 2026-12-01
 ---
 
 # GitHub Pages 블로그 제품·UX·UI 디자인 기획
@@ -267,7 +267,7 @@ A 작업대형의 회색 바탕·흰 카드·파랑 하나는 흔한 SaaS templa
 4. 설명
 5. 게시일과 수정일(날짜가 다를 때만 수정일 노출), 200자 원고지 매수(있을 때)
 6. 태그 목록
-7. 선택적 목차: h2가 3개 이상일 때 생성. 64rem 미만은 본문 위, 이상은 본문 왼쪽에 고정(2.3절)
+7. 선택적 목차: 본문에서 가장 높은 제목 단계(보통 h2, Notion에서 제목2부터 쓴 글은 h3)가 3개 이상일 때 그 단계로 생성. 64rem 미만은 본문 위, 이상은 본문 왼쪽에 고정(2.3절)
 8. 본문
 9. “(끝)”과 판권(`PostColophon`, 11절)
 10. 같은 카테고리 기준 이전/다음 글; 카테고리 없으면 전체 글 기준
@@ -381,7 +381,7 @@ serif는 제목(`--font-title`)에만 쓴다. 본문·UI·메타에는 쓰지 �
 | `CategoryLink` | 1차 분류 진입 | 이름 + 선택 시 current |
 | `TagLink` | 횡단 탐색 | `#이름`, 삭제 UI 없음 |
 | `Breadcrumbs` | 위치와 상위 이동 | `nav` label, 현재 항목은 링크 아님 |
-| `PostToc` | 긴 글 내 탐색 | h2 3개 이상, `목차` heading |
+| `PostToc` | 긴 글 내 탐색 | 가장 높은 제목 단계 3개 이상, `목차` heading |
 | `PostBody` | 안전한 Notion 변환 결과 | typography, code/image/toggle 상태 |
 | `Pagination` | 전체 글 확장 | 이전/다음과 현재 페이지 텍스트 |
 | `EmptyState` | 빈 컬렉션 설명 | 원인 + 가능한 다음 행동 하나 |

@@ -209,7 +209,9 @@ function PreviewPost({ preview, siteOwner }: { preview: PublishPreviewResponse; 
   const { document } = preview;
   const manuscriptPages = countManuscriptPages(document.blocks);
   const revised = document.updatedAt.slice(0, 10) !== document.publishedAt.slice(0, 10);
-  const sections = document.blocks.filter((block) => block.kind === "heading" && block.level === 2);
+  const headings = document.blocks.filter((block) => block.kind === "heading");
+  const topLevel = Math.min(...headings.map((block) => block.level));
+  const sections = headings.filter((block) => block.level === topLevel);
   const withToc = sections.length >= 3;
   return (
     <>

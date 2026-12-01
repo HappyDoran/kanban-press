@@ -774,7 +774,10 @@ export async function getStaticPaths() {
 
 const { allPosts, post } = Astro.props;
 const { Content, headings } = await render(post);
-const sectionHeadings = headings.filter((heading) => heading.depth === 2);
+// 목차는 본문에서 가장 높은 제목 단계로 만든다(Notion에서 제목2부터 쓴 글도 목차가 생긴다).
+const bodyHeadings = headings.filter((heading) => heading.depth >= 2);
+const topDepth = Math.min(...bodyHeadings.map((heading) => heading.depth));
+const sectionHeadings = bodyHeadings.filter((heading) => heading.depth === topDepth);
 // 이전 글은 바로 더 오래된 글, 다음 글은 바로 더 새 글이다(allPosts는 최신순).
 const currentIndex = allPosts.findIndex((candidate) => candidate.id === post.id);
 const previousPost = allPosts[currentIndex + 1];
