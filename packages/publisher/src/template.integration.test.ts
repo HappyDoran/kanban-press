@@ -17,6 +17,7 @@ import {
   createAstroTemplateManifest,
   createMarkdownArtifact,
 } from "./index.js";
+import type { PublishBlock } from "./markdown.js";
 
 const roots: string[] = [];
 const execFile = promisify(execFileCallback);
@@ -321,6 +322,55 @@ describe("Astro template build", () => {
     expect(html).toContain('핵심은 <strong>"직접 입력한 굵게"</strong>에 있다');
     expect(html).toContain('href="https://example.com/reference"');
     expect(html).toContain("Attachment");
+  });
+
+  it("builds the table of contents from the highest heading level in the body", async () => {
+    const { root } = await createFixture({
+      defaultBranch: "main",
+      owner: "HappyDoran",
+      repository: "HappyDoran.github.io",
+    });
+    const heading = (level: 2 | 3 | 4 | 5, text: string): PublishBlock => ({
+      kind: "heading",
+      level,
+      richText: [{ text }],
+    });
+    const post = (slug: string, blocks: PublishBlock[]) =>
+      createMarkdownArtifact({
+        blocks,
+        description: slug,
+        publishedAt: "2026-07-19T01:00:00.000Z",
+        schemaVersion: 2,
+        slug,
+        tags: [],
+        title: slug,
+        updatedAt: "2026-07-19T01:00:00.000Z",
+      });
+    // Notion 제목2부터 쓴 글: 가장 높은 단계(h3)가 3개라 목차가 생긴다.
+    const subOnly = post("sub-only", [
+      heading(3, "Alpha"),
+      heading(4, "Alpha Detail"),
+      heading(3, "Beta"),
+      heading(3, "Gamma"),
+    ]);
+    // 가장 높은 단계(h2)가 하나뿐이면 아래 단계가 많아도 목차가 없다.
+    const singleTop = post("single-top", [
+      heading(2, "Only"),
+      heading(3, "One"),
+      heading(3, "Two"),
+      heading(3, "Three"),
+    ]);
+    await writeFixture(root, subOnly.path, subOnly.bytes);
+    await writeFixture(root, singleTop.path, singleTop.bytes);
+
+    await build(root);
+
+    const subOnlyHtml = await readFile(join(root, "dist/posts/sub-only/index.html"), "utf8");
+    expect(subOnlyHtml).toContain('class="article-layout with-toc"');
+    expect(subOnlyHtml).toContain('<a href="#gamma">Gamma</a>');
+    expect(subOnlyHtml).not.toContain('<a href="#alpha-detail">');
+    const singleTopHtml = await readFile(join(root, "dist/posts/single-top/index.html"), "utf8");
+    expect(singleTopHtml).toContain('class="article-layout without-toc"');
   });
 
   it("limits the home page to twelve posts while keeping every post discoverable", async () => {
