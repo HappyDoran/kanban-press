@@ -17,6 +17,7 @@ function withRoot(run) {
 test("규범 문서·skill·agent frontmatter 누락과 이름 불일치를 잡는다", () => {
   withRoot((root) => {
     writeFileSync(join(root, "AGENTS.md"), "---\ntitle: 규범\nkind: rule\nlast_verified: 2026-01-01\n---\n# 규범\n");
+    writeFileSync(join(root, "NEXT_SESSION.md"), "---\ntitle: 다음\nkind: handoff\nlast_verified: 2026-01-01\n---\n");
     mkdirSync(join(root, "docs"));
     writeFileSync(join(root, "docs/a.md"), "# frontmatter 없음\n");
     writeFileSync(join(root, "docs/b.md"), "---\ntitle: b\nkind: memo\nlast_verified: 2026-01-01\n---\n");
@@ -24,7 +25,7 @@ test("규범 문서·skill·agent frontmatter 누락과 이름 불일치를 잡�
     writeFileSync(join(root, ".codex/skills/good/SKILL.md"), "---\nname: other\ndescription: 설명\n---\n");
     mkdirSync(join(root, ".codex/agents"));
     writeFileSync(join(root, ".codex/agents/kp-a.md"), "---\nname: kp-a\n---\n");
-    const errors = frontmatterErrors(root, ["AGENTS.md", "docs/a.md", "docs/b.md"]);
+    const errors = frontmatterErrors(root, ["AGENTS.md", "NEXT_SESSION.md", "docs/a.md", "docs/b.md"]);
     assert.equal(errors.length, 5, errors.join("\n"));
     assert.deepEqual(parseFrontmatter("---\nname: a\n---\n"), { name: "a" });
   });

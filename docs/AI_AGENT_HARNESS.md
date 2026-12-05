@@ -1,7 +1,7 @@
 ---
 title: AI Agent 작업 지원 체계
 kind: design
-last_verified: 2026-11-22
+last_verified: 2026-12-05
 ---
 
 # AI Agent 작업 지원 체계
@@ -11,12 +11,12 @@ Agent가 과거 대화 없이 작업을 시작해 사실을 찾고, 변경을 �
 ```
 AGENTS.md (= CLAUDE.md)  →  작업 범위·완료 조건 확인(gap-analysis)  →  소유 문서 선택
   →  실제 코드·설정 확인  →  작업 유형별 skill 적용  →  코드·소유 문서 변경
-  →  개발 가이드 검증  →  review  →  커밋 본문에 이유·검증 보존  →  다음 세션
+  →  개발 가이드 검증  →  review  →  커밋 본문에 이유·검증 보존  →  NEXT_SESSION.md  →  다음 세션
 ```
 
 ## 진입점과 skill
 
-진입점은 루트 AGENTS.md다. skill은 `.codex/skills/<name>/SKILL.md`, 역할 정의는 `.codex/agents/<name>.md`가 canonical이며 `.claude/` 아래는 symlink만 둔다. `.codex/skills/kanban-press/agents/openai.yaml`은 Codex UI 표시 정보다. 루트 규범 문서(AGENTS.md, TECH_RULES.md)와 `docs/` 아래 문서는 `title`, `kind`(`rule|design|spec|guide|runbook|snapshot|history`), `last_verified` frontmatter를 둔다. README.md는 frontmatter를 두지 않는다. 검증 명령은 [개발 가이드](DEVELOPMENT.md)가 소유한다.
+진입점은 루트 AGENTS.md다. skill은 `.codex/skills/<name>/SKILL.md`, 역할 정의는 `.codex/agents/<name>.md`가 canonical이며 `.claude/` 아래는 symlink만 둔다. `.codex/skills/kanban-press/agents/openai.yaml`은 Codex UI 표시 정보다. 루트 규범 문서(AGENTS.md, TECH_RULES.md, NEXT_SESSION.md)와 `docs/` 아래 문서는 `title`, `kind`(`rule|design|spec|guide|runbook|snapshot|history|handoff`), `last_verified` frontmatter를 둔다. README.md는 frontmatter를 두지 않는다. 검증 명령은 [개발 가이드](DEVELOPMENT.md)가 소유한다.
 
 | skill | 적용 시점 |
 |---|---|
@@ -49,6 +49,7 @@ README.md·TECH_RULES.md·AGENTS.md·`tooling/`·`.github/` 같은 공통 파일
 - `tooling/scripts/check-package-boundaries.mjs`: `packages/*`의 package 이름, 허용 내부 의존, `packages/*/src`의 `@kanban-press/*` import 선언 여부를 검사한다.
 - `tooling/scripts/check-structure.mjs`: `CLAUDE.md`·`.claude/skills`·`.claude/agents`의 canonical symlink, 규범 문서 frontmatter, skill·agent `name`과 디렉터리·파일명 일치, Markdown 상대 링크, `.env*`·DB 파일 추적 금지를 검사한다. `tooling/scripts/check-structure.test.mjs`가 검사 자체의 회귀를 확인한다.
 - 루트 `lint`는 두 검사를 먼저 실행하고 `test`는 harness 테스트를 먼저 실행한다.
-- Git hook은 없다. `.github/workflows/ci.yml`이 `dev`·`prd` 대상 PR과 `dev` push에서 install, lint, typecheck, build, test, test:integration, Chromium E2E를 실행한다.
+- 설치 시 `prepare`(`tooling/scripts/install-hooks.mjs`)가 `core.hooksPath`를 `.githooks`로 설정한다. pre-commit은 package 경계 검사, 구조 검사, harness 테스트를, commit-msg(`tooling/scripts/check-commit.mjs`)는 요약 줄 다음 빈 줄과 본문이 있는지를 검사한다(Merge·Revert·fixup!·squash! 제외). hook은 `--no-verify`로 우회할 수 있으므로 CI가 전체 검증을 다시 실행한다. PR 본문은 `.github/PULL_REQUEST_TEMPLATE.md`를 따른다.
+- `.github/workflows/ci.yml`이 `dev`·`prd` 대상 PR과 `dev` push에서 install, lint, typecheck, build, test, test:integration, Chromium E2E를 실행한다.
 
 `apps/web`의 import 경계, Markdown 본문의 의미·`last_verified`의 진실성, 보안의 완전성, 역할 쓰기 범위 준수, 실제 provider 동작(`test:smoke`는 CI에서 실행하지 않음)은 검사하지 않으며 리뷰 대상이다.

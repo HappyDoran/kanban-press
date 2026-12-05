@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+node tooling/scripts/check-commit.mjs "$1"

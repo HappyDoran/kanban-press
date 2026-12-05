@@ -1,7 +1,7 @@
 ---
 title: 저장소 작업 규범
 kind: rule
-last_verified: 2026-11-22
+last_verified: 2026-12-05
 ---
 
 # Kanban Press
@@ -32,6 +32,7 @@ last_verified: 2026-11-22
 | 서비스 소개(사용자 관점 기능·사용 흐름·기술 스택) | [README.md](README.md) | 사용자에게 보이는 기능 추가·제거 |
 | 실행·검증 명령·환경 변수·provider 설정 | [개발 가이드](docs/DEVELOPMENT.md) | script·명령·환경 변수 변경 |
 | 작업 지원 체계·역할 소유 범위·검사 범위와 한계 | [AI_AGENT_HARNESS.md](docs/AI_AGENT_HARNESS.md) | 진입점·skill·역할·검사 흐름 변경 |
+| 다음 세션에 이어서 할 순서(상태는 gap-analysis) | [NEXT_SESSION.md](NEXT_SESSION.md) | 세션 종료 시 다음 할 일 변경 |
 | 변경 이유와 검증 결과 | Git 커밋 본문 | 구조 규칙 도입, 예외 승인, 동작 변경 |
 
 새 문서는 `kp-doc-policy`를 통과한 뒤에만 만들고 이 표에 한 줄 추가한다.
@@ -92,3 +93,4 @@ last_verified: 2026-11-22
 3. 코드와 소유 문서를 함께 바꾸고 frontmatter의 `last_verified`를 갱신한다.
 4. 개발 가이드의 검증을 실행하고 `kp-review`를 적용한다. 완료 항목은 수용 기준과 실패 경로가 테스트로 증명되고, token과 사용자 데이터가 지정된 저장 경계를 벗어나지 않으며, 문서·환경 변수 예시·실제 구현과 gap-analysis 상태가 일치해야 한다.
 5. 완료 보고와 커밋 본문에 실행한 검증과 실행하지 못한 검증을 구분해 적는다.
+6. 세션을 끝낼 때 NEXT_SESSION.md에 다음 순서만 남기고 끝낸 항목은 지운다.

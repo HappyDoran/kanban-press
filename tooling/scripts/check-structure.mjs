@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 // package 경계는 check-package-boundaries.mjs가 검사한다. 이 파일은 문서·skill·agent 구조만 검사한다.
 const forbiddenPaths = [/(^|\/)\.env(\..*)?$/, /\.(db|sqlite|sqlite3)$/];
 const allowedPaths = [/(^|\/)\.env\.example$/];
-const kinds = new Set(["rule", "design", "spec", "guide", "runbook", "snapshot", "history"]);
+const kinds = new Set(["rule", "design", "spec", "guide", "runbook", "snapshot", "history", "handoff"]);
 const list = (directory) => (existsSync(directory) ? readdirSync(directory) : []);
 
 export function parseFrontmatter(source) {
@@ -34,7 +34,7 @@ function trackedFiles(root) {
 // 규범 문서는 종류와 마지막 확인일, skill·역할은 이름과 사용 시점을 frontmatter로 가진다.
 export function frontmatterErrors(root, files) {
   const errors = [];
-  const ruleDocs = files.filter((path) => ["AGENTS.md", "TECH_RULES.md"].includes(path) || /^docs\/.*\.md$/.test(path));
+  const ruleDocs = files.filter((path) => ["AGENTS.md", "TECH_RULES.md", "NEXT_SESSION.md"].includes(path) || /^docs\/.*\.md$/.test(path));
   for (const path of ruleDocs) {
     const meta = parseFrontmatter(readFileSync(join(root, path), "utf8"));
     if (!meta?.title || !kinds.has(meta.kind)) errors.push(`${path}: title·kind frontmatter가 필요합니다.`);

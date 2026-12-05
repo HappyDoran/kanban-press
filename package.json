@@ -13,6 +13,7 @@
     "check:boundaries": "node tooling/scripts/check-package-boundaries.mjs",
     "dev": "pnpm --recursive --parallel --if-present run dev",
     "lint": "node tooling/scripts/check-package-boundaries.mjs && node tooling/scripts/check-structure.mjs && pnpm --recursive --if-present run lint",
+    "prepare": "node tooling/scripts/install-hooks.mjs",
     "structure:check": "node tooling/scripts/check-structure.mjs",
     "test": "node --test tooling/scripts/*.test.mjs && pnpm --recursive --if-present run test",
     "test:e2e": "pnpm --filter @kanban-press/web test:e2e",
