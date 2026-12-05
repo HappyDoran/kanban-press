@@ -70,7 +70,7 @@ Kanban Press는 GitHub로 로그인하고 Notion을 연결하면 올릴 글을 �
 ## :books: 개발 문서
 
 - [개발 가이드](docs/DEVELOPMENT.md): 설치와 실행, GitHub·Notion 연결 설정, 검증 명령, 저장소 구조
-- [제품 명세](docs/spec/PROJECT_SPEC.md): 요구사항과 저장·상태·흐름 계약
+- [기획서](docs/spec/기획서.md): 요구사항과 저장·상태·흐름 계약
 - [구현 현황](docs/spec/gap-analysis.md): 요구사항 대비 현재 상태와 백로그
 - [아키텍처](docs/architecture/ARCHITECTURE.md): 런타임 구성과 요청 경계
 - [기술 규칙](TECH_RULES.md), [작업 규범](AGENTS.md)

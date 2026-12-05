@@ -17,13 +17,14 @@ last_verified: 2026-12-05
 3. 아래 문서 맵의 소유 문서.
 4. 이 문서의 절대 금지와 작업 흐름.
 
-요구는 제품 명세가 정하며 코드가 요구와 다르면 요구를 낮추지 않고 구현 차이로 보고한다. 기술 또는 데이터 흐름을 바꾸면 코드보다 소유 문서를 먼저 갱신하고 같은 변경에서 함께 반영한다.
+요구는 기획서가 정하며 코드가 요구와 다르면 요구를 낮추지 않고 구현 차이로 보고한다. 기술 또는 데이터 흐름을 바꾸면 코드보다 소유 문서를 먼저 갱신하고 같은 변경에서 함께 반영한다.
 
 ## 문서 맵 (사실 하나당 소유 문서 하나)
 
 | 사실 | 소유 문서 | 갱신을 유발하는 변경 |
 |---|---|---|
-| 제품 목표·MVP 범위·요구사항 번호(R)·저장·상태·흐름 계약 | [제품 명세](docs/spec/PROJECT_SPEC.md) | 범위·요구·계약 변경, 결정 확정 |
+| 제품 목표·MVP 범위·요구사항 번호(R)·저장·상태·흐름 계약 | [기획서](docs/spec/기획서.md) | 범위·요구·계약 변경, 결정 확정 |
+| 기획서 버전별 기록 | [기획서 버전 기록](docs/spec/history/README.md) | 기획서를 고칠 때 버전을 올리고 같은 본문을 새 번호로 추가. 기록본은 고치지 않음 |
 | 요구사항 대비 현재 상태·백로그·미결 결정 | [gap-analysis.md](docs/spec/gap-analysis.md) | 단계 착수·완료, 결정 확정 |
 | 기술 선택·package 책임·허용 의존 | [TECH_RULES.md](TECH_RULES.md) | 의존성 추가·교체, package 추가, 금지 패턴 |
 | 런타임 구성·저장 위치·요청 경계·쿠키 envelope·장애 특성 | [아키텍처](docs/architecture/ARCHITECTURE.md) | 요청 흐름·저장 위치·암호화 형식 변경 |
@@ -44,7 +45,7 @@ last_verified: 2026-12-05
 | 모든 코드 변경 | TECH_RULES.md, 아키텍처, `kp-testing`, `kanban-press` |
 | 파일·package 배치, 의존 변경 | `kp-structure` |
 | 문서·skill·agent 변경 | docs/AI_AGENT_HARNESS.md, `kp-doc-policy` |
-| 범위 정리·변경, 아이디어를 요구로 옮기기 | docs/spec/PROJECT_SPEC.md, `kp-spec-discovery` |
+| 범위 정리·변경, 아이디어를 요구로 옮기기 | docs/spec/기획서.md, `kp-spec-discovery` |
 | 기능 착수·완료, 다음 작업 선택 | docs/spec/gap-analysis.md, `kp-backlog` |
 | 역할을 지정받은 작업 | `.codex/agents/kp-<역할>.md`, docs/AI_AGENT_HARNESS.md 역할 표 |
 | 여러 역할로 나누는 작업 | `kp-parallel` |

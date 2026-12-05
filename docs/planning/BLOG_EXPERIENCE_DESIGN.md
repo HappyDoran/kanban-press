@@ -10,7 +10,7 @@ last_verified: 2026-12-01
 >
 > 대상: `packages/publisher`가 생성하는 Astro 기반 GitHub Pages 블로그, 게시 전 프리뷰, 게시 앱 칸반 화면
 >
-> 기준 문서: `docs/spec/PROJECT_SPEC.md`, `TECH_RULES.md`, `docs/architecture/ARCHITECTURE.md`
+> 기준 문서: `docs/spec/기획서.md`, `TECH_RULES.md`, `docs/architecture/ARCHITECTURE.md`
 >
 > 작성일: 2026-08-09
 
@@ -61,7 +61,7 @@ Kanban Press의 게시 결과를 단순한 글 목록에서 **읽기 쉽고, 탐
 | 프리뷰 | 없음 | 게시 전 최신 Notion 기준의 읽기 전용 프리뷰 | 앱/API 계약 추가 |
 | 브랜드 | 고정 `Notion Blog` | 최소 사이트 제목·소개 설정 | 설정 저장 계약 별도 필요 |
 
-카테고리, 태그, 프리뷰는 현행 publisher 입력 계약에 없다. 따라서 아래의 “경험 MVP”는 기존 제품 MVP 위에 얹는 다음 제품 범위이며, 구현할 때 `PROJECT_SPEC`와 publisher 계약을 먼저 갱신해야 한다. 이 문서만으로 브라우저가 Markdown이나 provider 결과를 게시 요청에 대신 전달하도록 해서는 안 된다.
+카테고리, 태그, 프리뷰는 현행 publisher 입력 계약에 없다. 따라서 아래의 “경험 MVP”는 기존 제품 MVP 위에 얹는 다음 제품 범위이며, 구현할 때 `기획서`와 publisher 계약을 먼저 갱신해야 한다. 이 문서만으로 브라우저가 Markdown이나 provider 결과를 게시 요청에 대신 전달하도록 해서는 안 된다.
 
 ### 2.3 화면 구조: A 작업대형 (2026-11-10 승인)
 
@@ -647,7 +647,7 @@ commit 이후 응답 유실 또는 재시도는 중복 commit을 만들 수 있�
 - WCAG 2.2 AA 기준과 reduced motion
 - user/project base path 회귀 검증, JavaScript 없는 핵심 탐색
 
-경험 MVP를 구현하려면 최소한 다음 계약 변경을 제품 명세에 먼저 반영해야 한다.
+경험 MVP를 구현하려면 최소한 다음 계약 변경을 기획서에 먼저 반영해야 한다.
 
 - `PublishDocument`와 content collection에 optional `category`, `tags` 추가
 - 서버의 Notion 속성 정규화와 안전한 분류 slug 생성
@@ -707,7 +707,7 @@ DB, 영구 프리뷰 이력, 서버 검색, 댓글, 분석 수집은 요구가 �
 
 ## 17. 의사결정이 필요한 항목
 
-구현 착수 전에 다음을 제품 명세에서 확정한다.
+구현 착수 전에 다음을 기획서에서 확정한다.
 
 1. 고정한 Notion 속성명 `Blog Category`/`Blog Tags`의 사용자별 mapping을 후속에 허용할지
 2. 프리뷰를 modal로 둘지 route 기반 전체 화면으로 둘지. 모바일·deep link 불필요 조건에서는 route 기반 dialog가 권장된다.

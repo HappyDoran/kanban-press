@@ -6,7 +6,7 @@ last_verified: 2026-12-05
 
 # 개발 가이드
 
-로컬 실행·provider 설정·검증 명령·환경 변수의 소유 문서다. 서비스 소개는 [README](../README.md), 제품 요구사항은 [제품 명세](spec/PROJECT_SPEC.md), 구현 순서는 [gap-analysis.md](spec/gap-analysis.md)를 기준으로 한다.
+로컬 실행·provider 설정·검증 명령·환경 변수의 소유 문서다. 서비스 소개는 [README](../README.md), 제품 요구사항은 [기획서](spec/기획서.md), 구현 순서는 [gap-analysis.md](spec/gap-analysis.md)를 기준으로 한다.
 
 서버 DB는 사용하지 않는다. 인증과 Notion 연결은 암호화된 HttpOnly 쿠키에 두고,
 칸반의 보관 중 목록은 내 블로그 저장소의 `kanban-press-board` branch에 page ID로만 둔다.
