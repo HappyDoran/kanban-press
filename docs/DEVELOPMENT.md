@@ -16,8 +16,8 @@ source of truth로 사용한다. 저장 위치와 요청 경계는 [아키텍처
 ## 요구사항
 
 - [mise](https://mise.jdx.dev/)
-- Node.js 22 LTS (`mise.toml`과 `.node-version`이 고정)
-- pnpm 11 (`mise.toml`이 설치하며 루트 `package.json`의 `packageManager`와 같은 버전으로 유지)
+- Node.js 24.22.1 LTS (`mise.toml`과 `.node-version`이 고정)
+- pnpm 10.34.6 (`mise.toml`이 설치하며 루트 `package.json`의 `packageManager`와 같은 버전으로 유지)
 
 ```bash
 mise install

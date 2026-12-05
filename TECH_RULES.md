@@ -1,7 +1,7 @@
 ---
 title: 기술 규칙
 kind: rule
-last_verified: 2026-11-10
+last_verified: 2026-12-06
 ---
 
 # 기술 규칙
@@ -10,8 +10,8 @@ last_verified: 2026-11-10
 
 ## 런타임과 저장소
 
-- Node.js 22 LTS (`mise`)
-- pnpm 11 (`mise`, `mise exec -- pnpm`으로 실행)
+- Node.js 24.22.1 LTS (`mise.toml`·`.node-version`)
+- pnpm 10.34.6 (`mise.toml`·`packageManager`, `mise exec -- pnpm`으로 실행). 게시하는 사용자 블로그 workflow의 Node·pnpm 버전은 publisher template이 따로 고정한다
 - TypeScript strict mode
 - pnpm workspace monorepo
 
