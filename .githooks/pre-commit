@@ -1,5 +1,4 @@
 #!/bin/sh
 set -eu
-node tooling/scripts/check-package-boundaries.mjs
-node tooling/scripts/check-structure.mjs
-node --test tooling/scripts/*.test.mjs
+pnpm structure:check
+pnpm test:harness

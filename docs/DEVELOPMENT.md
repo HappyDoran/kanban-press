@@ -33,7 +33,7 @@ mise exec -- pnpm install --frozen-lockfile
 mise exec -- pnpm dev
 ```
 
-설치 시 `prepare`가 Git hooks(`.githooks/`)를 연결합니다. pre-commit은 package 경계·구조 검사와 harness 테스트를, commit-msg는 커밋 본문(변경 이유와 검증 결과)이 있는지를 검사합니다. CI 환경과 Git 작업 트리가 아닌 설치에서는 건너뜁니다.
+설치 시 `prepare`가 Git hooks(`.githooks/`)를 연결합니다. pre-commit은 구조 검사와 harness 테스트를, commit-msg는 커밋 본문(변경 이유와 검증 결과)이 있는지를 검사합니다. CI 환경과 Git 작업 트리가 아닌 설치에서는 건너뜁니다.
 
 기본 화면은 `http://localhost:3000`, health endpoint는
 `http://localhost:3000/api/health`입니다.
@@ -114,8 +114,13 @@ repository와 다른 이름의 repository는 MVP 게시 대상으로 사용할 �
 
 ## 검증
 
-`lint`는 package 경계와 문서·skill·agent 구조 검사를, `test`는 구조 검사의 회귀 테스트를
-먼저 실행합니다. 구조 검사만 실행하려면 `structure:check`, `test:harness`를 사용합니다.
+`lint`는 구조 검사를, `test`는 harness 테스트를 먼저 실행합니다. 구조 검사와 harness 테스트만 실행하려면 `check`를 사용합니다.
+
+| 명령 | 검증 범위 |
+|---|---|
+| `pnpm structure:check` | `structure.config.mjs` 의존 그래프·`packages/*/src` import 경계·symlink·frontmatter·기획서 버전 기록·문서 상대 링크·금지 파일 추적 |
+| `pnpm test:harness` | 구조 검사 자체의 위반 탐지 회귀, workspace package 이름 |
+| `pnpm check` | 위 두 명령 |
 
 ```bash
 mise exec -- pnpm lint

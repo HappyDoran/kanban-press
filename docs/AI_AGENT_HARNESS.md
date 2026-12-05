@@ -42,14 +42,12 @@ AGENTS.md (= CLAUDE.md)  →  작업 범위·완료 조건 확인(gap-analysis) 
 | 백엔드 | kp-backend | apps/web/app/api/, apps/web/app/auth/, apps/web/lib/server/, apps/web/lib/shared/(프론트엔드 소유 두 파일 제외), packages/*(`blog-css.ts` 제외), docs/architecture/, docs/adr/ | 요구사항, TECH_RULES.md |
 | AI 프롬프트 | kp-prompt-engineer | 해당 없음(모델 호출 없음, AI 처리 요구가 생기면 경로를 먼저 등록) | AI 처리 요구, 계약 |
 
-README.md·TECH_RULES.md·AGENTS.md·`tooling/`·`.github/` 같은 공통 파일은 변경한 역할이 자기 사실만 고치고, 겹치는 변경은 병합 담당이 정리한다.
+README.md·docs/DEVELOPMENT.md·TECH_RULES.md·AGENTS.md·검사 스크립트(`scripts/`·`tests/harness/`·`structure.config.mjs`)·`tooling/`·`.github/` 같은 공통 파일은 변경한 역할이 자기 사실만 고치고, 겹치는 변경은 병합 담당이 정리한다.
 
 ## 자동 검사와 한계
 
-- `tooling/scripts/check-package-boundaries.mjs`: `packages/*`의 package 이름, 허용 내부 의존, `packages/*/src`의 `@kanban-press/*` import 선언 여부를 검사한다.
-- `tooling/scripts/check-structure.mjs`: `CLAUDE.md`·`.claude/skills`·`.claude/agents`의 canonical symlink, 규범 문서 frontmatter, skill·agent `name`과 디렉터리·파일명 일치, Markdown 상대 링크, `.env*`·DB 파일 추적 금지를 검사한다. `tooling/scripts/check-structure.test.mjs`가 검사 자체의 회귀를 확인한다.
-- 루트 `lint`는 두 검사를 먼저 실행하고 `test`는 harness 테스트를 먼저 실행한다.
-- 설치 시 `prepare`(`tooling/scripts/install-hooks.mjs`)가 `core.hooksPath`를 `.githooks`로 설정한다. pre-commit은 package 경계 검사, 구조 검사, harness 테스트를, commit-msg(`tooling/scripts/check-commit.mjs`)는 요약 줄 다음 빈 줄과 본문이 있는지를 검사한다(Merge·Revert·fixup!·squash! 제외). hook은 `--no-verify`로 우회할 수 있으므로 CI가 전체 검증을 다시 실행한다. PR 본문은 `.github/PULL_REQUEST_TEMPLATE.md`를 따른다.
-- `.github/workflows/ci.yml`이 `dev`·`prd` 대상 PR과 `dev` push에서 install, lint, typecheck, build, test, test:integration, Chromium E2E를 실행한다.
+구조 검사(`scripts/check-structure.mjs`)는 `structure.config.mjs`의 의존 그래프(workspace별 허용 `@kanban-press/*` 의존)와 `packages/*/src`의 import 경계(그래프 밖 내부 참조, package exports 밖 subpath, workspace 밖 상대 참조, `packages/domain`의 Node 런타임 import), `.claude` symlink, 규범 문서와 skill·agent의 frontmatter(`kind` 값 포함), `버전:` 줄을 가진 기획 문서와 `docs/spec/history` 기록본의 일치, 문서 상대 링크(기록본 제외), `.env*`·DB 파일 추적 금지를 검사하고 `tests/harness`가 검사 자체의 회귀와 workspace package 이름(`@kanban-press/<디렉터리>`)을 확인한다. 루트 `lint`는 구조 검사를, `test`는 harness 테스트를 먼저 실행한다.
 
-`apps/web`의 import 경계, Markdown 본문의 의미·`last_verified`의 진실성, 보안의 완전성, 역할 쓰기 범위 준수, 실제 provider 동작(`test:smoke`는 CI에서 실행하지 않음)은 검사하지 않으며 리뷰 대상이다.
+설치 시 `prepare`(`scripts/install-hooks.mjs`)가 `core.hooksPath`를 `.githooks`로 설정하며 pre-commit은 구조 검사와 harness 테스트, commit-msg(`scripts/check-commit.mjs`)는 요약 줄 다음 빈 줄과 본문이 있는지를 검사한다(Merge·Revert·fixup!·squash! 제외). hook은 `--no-verify`로 우회할 수 있으므로 `.github/workflows/ci.yml`이 `dev`·`prd` 대상 PR과 `dev` push에서 install, lint, typecheck, build, test, test:integration, Chromium E2E를 다시 실행한다. PR 본문은 `.github/PULL_REQUEST_TEMPLATE.md`를 따른다.
+
+`apps/web` 안의 서버·브라우저 경계는 구조 검사가 아니라 `apps/web/eslint.config.mjs`가 검사한다. Markdown 본문의 의미·`last_verified`의 진실성·보안의 완전성·역할 쓰기 범위 준수·실제 provider 동작(`test:smoke`는 CI에서 실행하지 않음)은 검사하지 않으며 리뷰 대상이다.

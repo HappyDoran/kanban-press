@@ -37,7 +37,7 @@ apps/web
 
 - package끼리 서로 adapter를 import하지 않는다. orchestration은 `apps/web`이 담당한다.
 - `packages/auth`, `notion`, `github`, `publisher`는 각 외부 경계를 캡슐화한다.
-- package 간 허용 의존성의 정답과 검사는 `tooling/scripts/check-package-boundaries.mjs`가 소유한다. 새 package는 이 스크립트와 위 표를 같은 변경에서 함께 바꾼다.
+- workspace 간 허용 의존성의 정답은 `structure.config.mjs`의 그래프가, 검사는 `scripts/check-structure.mjs`가 소유한다. 새 package는 그래프와 위 표를 같은 변경에서 함께 바꾼다.
 - 새 런타임 의존성은 실제 vertical slice에 필요한 시점에만 추가한다.
 
 ## 신뢰 경계
