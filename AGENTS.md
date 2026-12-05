@@ -92,3 +92,7 @@ last_verified: 2026-11-22
 3. 코드와 소유 문서를 함께 바꾸고 frontmatter의 `last_verified`를 갱신한다.
 4. 개발 가이드의 검증을 실행하고 `kp-review`를 적용한다. 완료 항목은 수용 기준과 실패 경로가 테스트로 증명되고, token과 사용자 데이터가 지정된 저장 경계를 벗어나지 않으며, 문서·환경 변수 예시·실제 구현과 gap-analysis 상태가 일치해야 한다.
 5. 완료 보고와 커밋 본문에 실행한 검증과 실행하지 못한 검증을 구분해 적는다.
+
+<!-- board:start -->
+역할 사이의 요청·답·작업 기록·사용자 결정은 제품 저장소 밖 공유칸 D-Hall(`~/Develop/D-Hall`, `--project kanban-press`)에 `node ~/Develop/D-Hall/scripts/hall.mjs`로 남긴다. 규칙·명령은 D-Hall의 AGENTS.md가 소유한다. 역할 작업은 시작할 때 `inbox --role <역할>`, 끝날 때 `record`를 실행한다. 역할 사이에 남은 요청은 D-Hall이 소유하므로 NEXT_SESSION.md에 다시 적지 않는다.
+<!-- board:end -->
