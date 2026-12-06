@@ -48,7 +48,7 @@ Notion 원문, GitHub 응답, 브라우저 저장 데이터는 입력 자료이�
 
 - Next.js App Router + React
 - Route Handler와 Server Component를 서버 경계로 사용
-- Tailwind CSS, shadcn/ui
+- 스타일: UI 라이브러리 없이 `apps/web/app/globals.css`를 직접 쓰고, 색·간격 토큰은 `packages/publisher/src/design-tokens.ts` 한 곳에서 앱과 블로그가 함께 쓴다
 - dnd-kit: 접근 가능한 칸반 drag-and-drop
 - React state: 새로고침 시 소멸하는 게시 중·완료 상태와 완료 링크
 - Zod: 쿠키 복호화 결과, API 입력, provider 응답 검증
