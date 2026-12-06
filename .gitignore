@@ -11,7 +11,14 @@ test-results/
 .env
 .env.*
 !.env.example
+*.db
+*.sqlite
+*.sqlite3
+.data/
+uploads/
 .DS_Store
 .gstack/
 .vercel/
 .claude/settings.local.json
+.private/
+*.log

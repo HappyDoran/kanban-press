@@ -1,12 +1,12 @@
 ---
 title: 개발 가이드
 kind: guide
-last_verified: 2026-11-22
+last_verified: 2026-12-05
 ---
 
 # 개발 가이드
 
-로컬 실행·provider 설정·검증 명령·환경 변수의 소유 문서다. 서비스 소개는 [README](../README.md), 제품 요구사항은 [제품 명세](spec/PROJECT_SPEC.md), 구현 순서는 [gap-analysis.md](spec/gap-analysis.md)를 기준으로 한다.
+로컬 실행·provider 설정·검증 명령·환경 변수의 소유 문서다. 서비스 소개는 [README](../README.md), 제품 요구사항은 [기획서](spec/기획서.md), 구현 순서는 [gap-analysis.md](spec/gap-analysis.md)를 기준으로 한다.
 
 서버 DB는 사용하지 않는다. 인증과 Notion 연결은 암호화된 HttpOnly 쿠키에 두고,
 칸반의 보관 중 목록은 내 블로그 저장소의 `kanban-press-board` branch에 page ID로만 둔다.
@@ -16,8 +16,8 @@ source of truth로 사용한다. 저장 위치와 요청 경계는 [아키텍처
 ## 요구사항
 
 - [mise](https://mise.jdx.dev/)
-- Node.js 22 LTS
-- pnpm 11 (`mise.toml`이 설치하며 루트 `package.json`의 `packageManager`와 같은 버전으로 유지)
+- Node.js 24.22.1 LTS (`mise.toml`과 `.node-version`이 고정)
+- pnpm 10.34.6 (`mise.toml`이 설치하며 루트 `package.json`의 `packageManager`와 같은 버전으로 유지)
 
 ```bash
 mise install
@@ -32,6 +32,8 @@ Docker나 PostgreSQL은 필요하지 않습니다.
 mise exec -- pnpm install --frozen-lockfile
 mise exec -- pnpm dev
 ```
+
+설치 시 `prepare`가 Git hooks(`.githooks/`)를 연결합니다. pre-commit은 구조 검사와 harness 테스트를, commit-msg는 커밋 본문(변경 이유와 검증 결과)이 있는지를 검사합니다. CI 환경과 Git 작업 트리가 아닌 설치에서는 건너뜁니다.
 
 기본 화면은 `http://localhost:3000`, health endpoint는
 `http://localhost:3000/api/health`입니다.
@@ -112,8 +114,13 @@ repository와 다른 이름의 repository는 MVP 게시 대상으로 사용할 �
 
 ## 검증
 
-`lint`는 package 경계와 문서·skill·agent 구조 검사를, `test`는 구조 검사의 회귀 테스트를
-먼저 실행합니다. 구조 검사만 실행하려면 `structure:check`, `test:harness`를 사용합니다.
+`lint`는 구조 검사를, `test`는 harness 테스트를 먼저 실행합니다. 구조 검사와 harness 테스트만 실행하려면 `check`를 사용합니다.
+
+| 명령 | 검증 범위 |
+|---|---|
+| `pnpm structure:check` | `structure.config.mjs` 의존 그래프·`packages/*/src` import 경계·symlink·frontmatter·기획서 버전 기록·문서 상대 링크·금지 파일 추적 |
+| `pnpm test:harness` | 구조 검사 자체의 위반 탐지 회귀, workspace package 이름 |
+| `pnpm check` | 위 두 명령 |
 
 ```bash
 mise exec -- pnpm lint

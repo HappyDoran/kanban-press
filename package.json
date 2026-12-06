@@ -3,20 +3,21 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.15.0+sha512.266f8957a30d2be6e9468e5e66bcdedd35a794175f71b067ba8504d686cce1d0c0f429b33c323c3c569ad4891e667574a49ff71d1b89a22cc66f13c65818c578",
+  "packageManager": "pnpm@10.34.6",
   "engines": {
-    "node": ">=22.12.0 <23",
-    "pnpm": ">=11.15.0 <12"
+    "node": ">=24.22.1 <25",
+    "pnpm": ">=10.34.6 <11"
   },
   "scripts": {
     "build": "pnpm --recursive --if-present run build",
-    "check:boundaries": "node tooling/scripts/check-package-boundaries.mjs",
+    "check": "pnpm structure:check && pnpm test:harness",
     "dev": "pnpm --recursive --parallel --if-present run dev",
-    "lint": "node tooling/scripts/check-package-boundaries.mjs && node tooling/scripts/check-structure.mjs && pnpm --recursive --if-present run lint",
-    "structure:check": "node tooling/scripts/check-structure.mjs",
-    "test": "node --test tooling/scripts/*.test.mjs && pnpm --recursive --if-present run test",
+    "lint": "pnpm structure:check && pnpm --recursive --if-present run lint",
+    "prepare": "node scripts/install-hooks.mjs",
+    "structure:check": "node scripts/check-structure.mjs",
+    "test": "pnpm test:harness && pnpm --recursive --if-present run test",
     "test:e2e": "pnpm --filter @kanban-press/web test:e2e",
-    "test:harness": "node --test tooling/scripts/*.test.mjs",
+    "test:harness": "node --test tests/harness/*.test.mjs",
     "test:integration": "pnpm --recursive --if-present run test:integration",
     "typecheck": "pnpm --recursive --if-present run typecheck"
   },

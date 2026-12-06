@@ -23,7 +23,7 @@ Astro 프로토타입(`src/`, `scripts/`)은 참고 자료일 뿐 신규 앱에�
 
 ## 2. 조사 결과와 현재 경계
 
-기준 문서는 `AGENTS.md`, `docs/spec/PROJECT_SPEC.md`,
+기준 문서는 `AGENTS.md`, `docs/spec/기획서.md`,
 `TECH_RULES.md`, `docs/architecture/ARCHITECTURE.md`, `docs/spec/gap-analysis.md`다.
 실제 코드는 문서에 정의된 경계를 다음과 같이 따르고 있다.
 
@@ -647,7 +647,7 @@ heading/focus 순서를 깨지 않는다.
 **작업**
 
 - mocked OAuth/Notion/GitHub E2E와 mixed template integration suite를 완성한다.
-- README, PROJECT_SPEC, ARCHITECTURE, TECH_STACK, TODO와 Notion property 설정 안내를
+- README, 기획서, ARCHITECTURE, TECH_STACK, TODO와 Notion property 설정 안내를
   실제 동작에 맞춘다.
 - compatibility-only template v2와 v2 writer의 두 release gate를 순서대로 수행한다.
 

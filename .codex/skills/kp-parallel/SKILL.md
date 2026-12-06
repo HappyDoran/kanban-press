@@ -1,6 +1,6 @@
 ---
 name: kp-parallel
-description: 하나의 요청을 기획·디자인·프론트·백엔드·AI 프롬프트·사업 역할로 나눠 진행하거나, 여러 역할 작업을 병렬로 실행하고 병합할 때 적용한다.
+description: 하나의 요청을 기획(사업 포함)·디자인·프론트·백엔드·AI 프롬프트 역할로 나눠 진행하거나, 여러 역할 작업을 병렬로 실행하고 병합할 때 적용한다.
 ---
 
 # kp-parallel
@@ -14,4 +14,4 @@ description: 하나의 요청을 기획·디자인·프론트·백엔드·AI 프
 5. 병합: 선행 작업부터 병합하고 병합마다 docs/DEVELOPMENT.md의 전체 검증을 실행한다. 충돌은 해당 경로의 소유 역할 기준으로 해결한다. 병합 후 kp-review를 적용하고 백로그 상태를 갱신한다.
 6. 보고: 역할별 결과, 실행한 검증, 미검증, 남은 사용자 결정을 합쳐 보고한다. 한 역할의 실패를 다른 역할의 성공으로 덮지 않는다.
 
-실행 예: Claude Code는 Agent 도구에 `subagent_type: kp-<역할>`, `isolation: worktree`로 작업을 한 메시지에 함께 보낸다. Codex 등은 worktree별 세션에서 `.codex/agents/kp-<역할>.md`를 읽고 작업하도록 지시한다.
+실행 예: Claude Code는 Agent 도구에 `subagent_type: kp-<역할>`, `isolation: worktree`로 작업을 한 메시지에 함께 보낸다. Codex 등은 worktree별 세션에서 `.codex/agents/kp-<역할>.md`를 읽고 작업하도록 지시한다. 병합 담당 세션은 제품 저장소에서 연다. 다른 저장소에서 열면 `subagent_type`과 `isolation: worktree`가 그 저장소를 기준으로 동작한다.

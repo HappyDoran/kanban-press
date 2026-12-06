@@ -1,7 +1,7 @@
 ---
 title: 기술 규칙
 kind: rule
-last_verified: 2026-11-10
+last_verified: 2026-12-06
 ---
 
 # 기술 규칙
@@ -10,8 +10,8 @@ last_verified: 2026-11-10
 
 ## 런타임과 저장소
 
-- Node.js 22 LTS (`mise`)
-- pnpm 11 (`mise`, `mise exec -- pnpm`으로 실행)
+- Node.js 24.22.1 LTS (`mise.toml`·`.node-version`)
+- pnpm 10.34.6 (`mise.toml`·`packageManager`, `mise exec -- pnpm`으로 실행). 게시하는 사용자 블로그 workflow의 Node·pnpm 버전은 publisher template이 따로 고정한다
 - TypeScript strict mode
 - pnpm workspace monorepo
 
@@ -37,7 +37,7 @@ apps/web
 
 - package끼리 서로 adapter를 import하지 않는다. orchestration은 `apps/web`이 담당한다.
 - `packages/auth`, `notion`, `github`, `publisher`는 각 외부 경계를 캡슐화한다.
-- package 간 허용 의존성의 정답과 검사는 `tooling/scripts/check-package-boundaries.mjs`가 소유한다. 새 package는 이 스크립트와 위 표를 같은 변경에서 함께 바꾼다.
+- workspace 간 허용 의존성의 정답은 `structure.config.mjs`의 그래프가, 검사는 `scripts/check-structure.mjs`가 소유한다. 새 package는 그래프와 위 표를 같은 변경에서 함께 바꾼다.
 - 새 런타임 의존성은 실제 vertical slice에 필요한 시점에만 추가한다.
 
 ## 신뢰 경계
@@ -48,7 +48,7 @@ Notion 원문, GitHub 응답, 브라우저 저장 데이터는 입력 자료이�
 
 - Next.js App Router + React
 - Route Handler와 Server Component를 서버 경계로 사용
-- Tailwind CSS, shadcn/ui
+- 스타일: UI 라이브러리 없이 `apps/web/app/globals.css`를 직접 쓰고, 색·간격 토큰은 `packages/publisher/src/design-tokens.ts` 한 곳에서 앱과 블로그가 함께 쓴다
 - dnd-kit: 접근 가능한 칸반 drag-and-drop
 - React state: 새로고침 시 소멸하는 게시 중·완료 상태와 완료 링크
 - Zod: 쿠키 복호화 결과, API 입력, provider 응답 검증
