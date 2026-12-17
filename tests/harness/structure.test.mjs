@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createChecker, frontmatterErrors, parseFrontmatter, specVersionErrors } from '../../scripts/check-structure.mjs';
+import { codexAgentToml, createChecker, frontmatterErrors, parityErrors, parseFrontmatter, specVersionErrors } from '../../scripts/check-structure.mjs';
 
 const config = { scope: '@x', graph: { 'apps/web': ['@x/ui'], 'apps/server': [], 'packages/ui': [] }, browserOwners: ['apps/web', 'packages/ui'], serverPackages: ['fastify'] };
 const { dependencyErrors, importErrors } = createChecker('/repo', config);
@@ -44,5 +44,25 @@ test('버전 줄을 가진 기획 문서의 기록본 누락·불일치를 잡�
     assert.equal(specVersionErrors(root).length, 1);
     writeFileSync(join(root, 'docs/spec/history/기획서_0.1.1.md'), `> 기록본 안내\n\n${spec}`);
     assert.deepEqual(specVersionErrors(root), []);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+test('Claude·Codex 짝: 역할 TOML 누락·불일치와 Claude 전용 skill을 잡는다', () => {
+  const root = mkdtempSync(join(tmpdir(), 'harness-'));
+  try {
+    const role = '---\nname: x-frontend\ndescription: 프론트\n---\n\n# 프론트\n';
+    mkdirSync(join(root, '.codex/agents'), { recursive: true });
+    writeFileSync(join(root, '.codex/agents/x-frontend.md'), role);
+    assert.equal(parityErrors(root).length, 1, 'TOML 없음');
+    writeFileSync(join(root, '.codex/agents/x-frontend.toml'), codexAgentToml(role));
+    assert.deepEqual(parityErrors(root), []);
+    writeFileSync(join(root, '.codex/agents/x-frontend.toml'), codexAgentToml(role.replace('프론트\n', '옛 판\n')));
+    assert.equal(parityErrors(root).length, 1, 'md와 다른 TOML');
+    writeFileSync(join(root, '.codex/agents/x-frontend.toml'), codexAgentToml(role));
+    mkdirSync(join(root, '.claude/skills/only-claude'), { recursive: true });
+    writeFileSync(join(root, '.claude/skills/only-claude/SKILL.md'), '---\nname: only-claude\n---\n');
+    assert.match(parityErrors(root).join('\n'), /Claude 전용/);
+    rmSync(join(root, '.claude/skills/only-claude/SKILL.md'));
+    symlinkSync('../../../.codex/skills/only-claude/SKILL.md', join(root, '.claude/skills/only-claude/SKILL.md'));
+    assert.deepEqual(parityErrors(root), []);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });

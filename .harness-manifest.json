@@ -1,13 +1,36 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
+  "modules": [
+    "core",
+    "spec/discovery",
+    "spec/common",
+    "team/solo"
+  ],
+  "vars": {
+    "SLUG": "kp",
+    "REQ_DOC": "docs/spec/기획서.md"
+  },
   "files": {
-    "scripts/check-structure.mjs": "eefa409d11e19049df4fa73e6cf303a70b3f75e0519864227bc8a3207334fff4",
+    "scripts/check-structure.mjs": "66aef4a6d57cfb27bbd1a5095681f8ab44817c7b6127b2fdff367834d75513c8",
     "scripts/check-commit.mjs": "50f0bcc5a8174a5def1710927373115740e63a45cc8ed6450245ee5330644869",
     "scripts/check-secrets.mjs": "346170dbeea71403a361df8882018e3e79d3f20ea926a0986e0bf2871f3e7894",
     "scripts/install-hooks.mjs": "542cfd575aaeed76dea054c19bb68430cb28de360de4e1d2214dd8c4d1f075ef",
+    ".githooks/pre-commit": "fd7dcb214d69ddaed8ce4a5a7f0de61c2846421fd564f790177b4abd292f0b04",
     ".githooks/commit-msg": "355a643f64164cf6d1353d1f1f69c7b36a694887008908fcb29a89f678b38b30",
-    "tests/harness/structure.test.mjs": "8e6c982f318405cc29c9053c09e99a60a9ccc6c58411acae36630813574c8b15",
+    "tests/harness/structure.test.mjs": "d388ac9943333ddabba9bff86647bd920626d85dbdc4a82de8fd4684a453de9b",
     "tests/harness/secrets.test.mjs": "2e1b5df6da72ce7847c364d7a228b9f20fe6e9f51c8da5920adf8db0a3fe02a9",
-    ".githooks/pre-commit": "fd7dcb214d69ddaed8ce4a5a7f0de61c2846421fd564f790177b4abd292f0b04"
+    ".codex/skills/kp-commit/SKILL.md": "a9a1c7f0d4d7e56b3399a43dbd712efe789ae6dd409eb95491da1b21ba84ddaf",
+    ".codex/skills/kp-doc-policy/SKILL.md": "5d87966ce9e3036178953e626327bc3bd8cff742f957d829cf2e30258ed2003a",
+    ".codex/skills/kp-review/SKILL.md": "8785b6c0678759b751387df7ffce69f2e19aa8c9bd3e57dbcca9b613736bfdc8",
+    ".codex/skills/kp-structure/SKILL.md": "4066308e4832f0e8ee1733d17f42000e9a5802130664447121f7b3a4f1e31045",
+    ".codex/skills/kp-testing/SKILL.md": "8ede602823420299b387e1d8f2fb02914091ef462ecf83b923aa18422d055a7c",
+    ".codex/skills/kp-spec-discovery/SKILL.md": "5535035139b4427c8828209669c4ad2c3dd19ec8d2e55a844e2a7493efb6e8d8",
+    ".codex/skills/kp-backlog/SKILL.md": "5d360c8f96b84511681e7d153a5b7c86dba51ee34c3104c5f631062efcfa5693",
+    ".codex/skills/kp-parallel/SKILL.md": "17bc5baa6e0a8bb79bcb0107bcb0d3fc7c03bb19f36d8483647257c328f046ad",
+    ".codex/agents/kp-backend.md": "824e998706d7ca7f9499f0364509c60db48353251131b69cea53cf3f061fdeb9",
+    ".codex/agents/kp-designer.md": "c7d1a12ec894cf2d81396d0c9fa9620a0d7e2599bd51f84f58655896bdda0514",
+    ".codex/agents/kp-frontend.md": "9fd8c6746a7d38896c28d12251a2152c9ccefb31bde48096cd519f2cfd317954",
+    ".codex/agents/kp-planner.md": "0886b6727c97dd14b16736ea1fcaa7e9444a5630a6f15a38d2a0e64f43739dd5",
+    ".codex/agents/kp-prompt-engineer.md": "e7861c1a4697b168019bf9a5034a4684b4582b344911165f6e06592346bb065e"
   }
 }
