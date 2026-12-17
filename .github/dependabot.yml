@@ -1,0 +1,23 @@
+# 의존성 올림 PR. 나온 지 3일 지난 판만 올리고(cooldown), 주 1회 묶어서 연다. 보안 업데이트는 저장소 설정
+# (Settings → Advanced Security → Dependabot security updates)을 켜면 cooldown 없이 바로 열린다.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 3
+    groups:
+      minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ['*']

@@ -10,7 +10,8 @@
   },
   "scripts": {
     "build": "pnpm --recursive --if-present run build",
-    "check": "pnpm structure:check && pnpm test:harness",
+    "secrets:check": "node scripts/check-secrets.mjs --all",
+    "check": "pnpm structure:check && pnpm secrets:check && pnpm test:harness",
     "dev": "pnpm --recursive --parallel --if-present run dev",
     "lint": "pnpm structure:check && pnpm --recursive --if-present run lint",
     "prepare": "node scripts/install-hooks.mjs",

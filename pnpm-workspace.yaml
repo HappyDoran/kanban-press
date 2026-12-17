@@ -10,3 +10,8 @@ allowBuilds:
   unrs-resolver: true
 
 verifyDepsBeforeRun: warn
+# 공급망 방어: 나온 지 3일(4320분) 안 된 판은 받지 않고, 신뢰 근거가 약해진 판과 레지스트리 밖 하위 의존성을 막는다.
+# 막힌 판이 꼭 필요하면 게시자를 확인한 정확한 판만 minimumReleaseAgeExclude·trustPolicyExclude에 이유와 함께 적는다.
+minimumReleaseAge: 4320
+trustPolicy: no-downgrade
+blockExoticSubdeps: true
